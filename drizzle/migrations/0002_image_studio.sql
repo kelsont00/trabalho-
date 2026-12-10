@@ -1,0 +1,5 @@
+ALTER TABLE public.images ADD COLUMN IF NOT EXISTS style text, ADD COLUMN IF NOT EXISTS aspect_ratio text, ADD COLUMN IF NOT EXISTS favorite boolean NOT NULL DEFAULT false, ADD COLUMN IF NOT EXISTS storage_path text, ADD COLUMN IF NOT EXISTS source_path text, ADD COLUMN IF NOT EXISTS final_prompt text;
+CREATE INDEX IF NOT EXISTS images_user_created_idx ON public.images (user_id, created_at desc);
+CREATE POLICY "Owners read boss images" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'boss-images' AND (storage.foldername(name))[1] = (select auth.uid())::text);
+CREATE POLICY "Owners add boss images" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'boss-images' AND (storage.foldername(name))[1] = (select auth.uid())::text);
+CREATE POLICY "Owners delete boss images" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'boss-images' AND (storage.foldername(name))[1] = (select auth.uid())::text);

@@ -1,0 +1,89 @@
+{
+  "source": "code-archive",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "uploaded archive",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Photo UI checked on desktop and mobile"
+    },
+    {
+      "capability": "schema",
+      "source": "uploaded archive",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Cloud schema applied; signed-in photo write/read verified"
+    },
+    {
+      "capability": "records",
+      "source": "uploaded archive",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Attach table CSV/JSON exports"
+    },
+    {
+      "capability": "auth identities",
+      "source": "uploaded archive",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Attach user export for verified identity mapping"
+    },
+    {
+      "capability": "authorization",
+      "source": "uploaded archive",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Owner-scoped storage and data policies; cross-user check pending"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "uploaded archive",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "No existing file export attached"
+    },
+    {
+      "capability": "AI text provider",
+      "source": "uploaded archive",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Configure OPENROUTER_API_KEY securely"
+    },
+    {
+      "capability": "Puter images",
+      "source": "uploaded archive",
+      "outcome": "preserve",
+      "status": "implemented",
+      "next_action": "Upload bytes and prompt forwarding tested; real Puter authorization required"
+    },
+    {
+      "capability": "Stripe",
+      "source": "uploaded archive",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Configure existing Stripe secret securely"
+    },
+    {
+      "capability": "public sites",
+      "source": "uploaded archive",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify public site URL"
+    },
+    {
+      "capability": "callbacks/webhooks/schedules",
+      "source": "uploaded archive",
+      "outcome": "preserve",
+      "status": "not_detected",
+      "next_action": "No source callers detected"
+    },
+    {
+      "capability": "cutover",
+      "source": "uploaded archive",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Publish and review provider return URLs"
+    }
+  ]
+}

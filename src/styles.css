@@ -1,0 +1,507 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root { --chat-canvas: #0D0D0F; --chat-surface: #1C1C21; --chat-text: oklch(0.95 0.005 290); --chat-muted: oklch(0.68 0.012 290); --chat-line: oklch(0.3 0.015 290); --chat-send: linear-gradient(135deg, oklch(0.62 0.19 262), oklch(0.58 0.23 293) 55%, oklch(0.55 0.25 315)); --chat-send-text: oklch(1 0 0); }
+.boss-conversation { background: var(--chat-canvas); color: var(--chat-text); }
+.boss-conversation.is-empty > div:nth-child(2) { flex: 0; overflow: visible; padding-bottom: 0; margin-top: min(16dvh, 150px); }
+.boss-chat-greeting { text-align: center; padding: 22px 0 30px; }
+.boss-chat-greeting h1 { font-size: 30px; line-height: 1.4; font-weight: 400; letter-spacing: 0; }
+.boss-chat-greeting { max-width: 100%; overflow-wrap: anywhere; }
+.boss-prompt [data-slot="input-group-addon"] button:not(.boss-chat-send) { color: var(--chat-text); }
+.boss-landing section:not(.boss-intro), .boss-landing footer { background: var(--boss-canvas); }
+.boss-prompt [data-slot="input-group"] { background: var(--chat-surface); border-color: var(--chat-line); border-radius: 30px; padding: 6px; }
+.boss-prompt textarea { color: var(--chat-text); min-height: 44px; font-size: 17px; padding: 12px 18px; }
+.boss-prompt textarea::placeholder { color: var(--chat-muted); }
+.boss-prompt [data-slot="input-group-addon"] { color: var(--chat-muted); padding: 0 8px 6px; flex-wrap: wrap; }
+.boss-prompt .boss-chat-send { background: var(--chat-send); box-shadow: 0 6px 24px -8px oklch(0.58 0.23 293 / 0.7); color: var(--chat-send-text); border-radius: 50%; height: 42px; width: 42px; margin-left: auto; flex-shrink: 0; }
+.boss-chat-shortcuts { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px 8px; }
+.boss-chat-shortcuts button { color: var(--chat-muted); font-size: 17px; font-weight: 400; gap: 18px; height: auto; min-height: 42px; white-space: normal; text-align: left; }
+.boss-message-content { color: var(--chat-text); }
+.boss-prompt [data-slot="input-group"]:not(:has(img)) { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; min-height: 64px; }
+.boss-prompt [data-slot="input-group"]:not(:has(img)) textarea { grid-column: 2; grid-row: 1; width: 100%; padding: 12px 8px; }
+.boss-prompt [data-slot="input-group"]:not(:has(img)) [data-slot="input-group-addon"] { display: contents; }
+.boss-prompt [data-slot="input-group"]:not(:has(img)) [data-slot="input-group-addon"] > div:first-child { grid-column: 1; grid-row: 1; }
+.boss-prompt [data-slot="input-group"]:not(:has(img)) .boss-chat-send { grid-column: 3; grid-row: 1; margin: 0; }
+.boss-message-content img { width: auto; height: auto; max-height: 256px; object-fit: contain; }
+.boss-conversation .is-user .boss-message-content { background: var(--chat-surface); color: var(--chat-text); }
+@media (max-width: 640px) { .boss-chat-greeting h1 { font-size: 23px; } .boss-conversation.is-empty > div:nth-child(2) { margin-top: 8dvh; } .boss-chat-shortcuts button { font-size: 15px; } }
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-social-google: var(--social-google);
+  --color-social-google-foreground: var(--social-google-foreground);
+  --color-social-google-border: var(--social-google-border);
+  --color-social-apple: var(--social-apple);
+  --color-social-apple-foreground: var(--social-apple-foreground);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-boss-on-photo: var(--boss-on-photo);
+  --color-boss-photo-muted: var(--boss-photo-muted);
+  --color-boss-canvas: var(--boss-canvas);
+  --color-boss-surface: var(--boss-surface);
+  --color-boss-raised: var(--boss-raised);
+  --color-boss-text: var(--boss-text);
+  --color-boss-muted: var(--boss-muted);
+  --color-boss-line: var(--boss-line);
+  --color-boss-overlay: var(--boss-overlay);
+  --color-boss-preview: var(--boss-preview);
+  --color-boss-action: var(--boss-action);
+  --color-boss-action-foreground: var(--boss-action-foreground);
+  --color-boss-control: var(--boss-control);
+  --color-boss-control-foreground: var(--boss-control-foreground);
+  --color-boss-control-border: var(--boss-control-border);
+  --color-plan-canvas: var(--plan-canvas);
+  --color-plan-surface: var(--plan-surface);
+  --color-plan-text: var(--plan-text);
+  --color-plan-muted: var(--plan-muted);
+  --color-plan-border: var(--plan-border);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --social-google: #131314;
+  --social-google-foreground: #E3E3E3;
+  --social-google-border: #8E918F;
+  --social-apple: #FFFFFF;
+  --social-apple-foreground: #000000;
+  --boss-on-photo: oklch(0.99 0 0);
+  --boss-photo-muted: oklch(0.84 0.004 240);
+  --boss-intro-shade: linear-gradient(90deg, oklch(0.1 0.003 240 / 0.92), oklch(0.1 0.003 240 / 0.6) 45%, oklch(0.1 0.003 240 / 0.03));
+  --boss-canvas: #0D0D0F;
+  --boss-surface: #151518;
+  --boss-raised: #1C1C21;
+  --boss-text: oklch(0.96 0.004 240);
+  --boss-muted: oklch(0.69 0.012 240);
+  --boss-line: oklch(0.28 0.012 290);
+  --boss-overlay: oklch(0.08 0.006 240 / 0.72);
+  --boss-preview: oklch(1 0 0);
+  --boss-shadow: 0 16px 48px oklch(0.04 0 0 / 0.16);
+  --plan-canvas: #0D0D0F;
+  --plan-surface: #1C1C21;
+  --plan-text: oklch(0.96 0.005 250);
+  --plan-muted: oklch(0.72 0.015 250);
+  --plan-border: oklch(0.3 0.02 250);
+  --boss-action: oklch(0.58 0.23 293);
+  --boss-action-foreground: oklch(1 0 0);
+  --boss-control: oklch(0.58 0.23 293 / 0.14);
+  --boss-control-foreground: oklch(0.82 0.1 293);
+  --boss-control-border: oklch(0.58 0.23 293 / 0.35);
+  --boss-gradient: linear-gradient(135deg, oklch(0.62 0.19 262), oklch(0.58 0.23 293) 55%, oklch(0.55 0.25 315));
+  --boss-glow: radial-gradient(60% 45% at 50% 0%, oklch(0.58 0.23 293 / 0.16), transparent 70%);
+  --radius: 0.625rem;
+  --background: #0D0D0F;
+  --foreground: oklch(0.94 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* Ported from the original BOSS app */
+
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .jarvis-panel {
+    @apply rounded-lg border border-boss-line bg-boss-surface;
+  }
+
+  .jarvis-glow {
+    box-shadow: none;
+  }
+
+  .jarvis-input {
+    @apply rounded-lg border border-boss-line bg-boss-raised px-4 py-3 text-boss-text placeholder:text-boss-muted transition-all focus:border-boss-action focus:outline-none focus:ring-2 focus:ring-boss-action/40;
+  }
+
+  button, a, input, textarea, select {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a14];
+  }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: page-enter 420ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes core-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.core-pulse {
+  animation: core-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes core-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.core-spin {
+  animation: core-spin 8s linear infinite;
+}
+
+.core-spin-reverse {
+  animation: core-spin 12s linear infinite reverse;
+}
+
+@keyframes grid-scan {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+.bg-grid {
+  background-image: linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: grid-scan 6s linear infinite;
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.typing-dot {
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: -300px 0; }
+  100% { background-position: 300px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.06) 25%, rgba(34, 211, 238, 0.16) 50%, rgba(34, 211, 238, 0.06) 75%);
+  background-size: 600px 100%;
+  animation: skeleton-shimmer 1.6s infinite linear;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.4); }
+
+.theme-light {
+  --plan-canvas: oklch(0.98 0.005 250);
+  --plan-surface: oklch(1 0 0);
+  --plan-text: oklch(0.22 0.02 250);
+  --plan-muted: oklch(0.48 0.02 250);
+  --plan-border: oklch(0.89 0.01 250);
+  --boss-control-foreground: oklch(0.52 0.105 223.128);
+  background: #f1f7fb !important;
+  color: #0f172a;
+}
+
+.theme-light .bg-grid { opacity: 0.12; }
+.theme-light header,
+.theme-light .bg-\[\#0a1424\]\/60,
+.theme-light .bg-\[\#0a1424\]\/80,
+.theme-light .bg-\[\#0a1424\]\/40 {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.theme-light .text-white { color: #0f172a !important; }
+.theme-light .text-slate-200,
+.theme-light .text-slate-300 { color: #334155 !important; }
+.theme-light .text-slate-400,
+.theme-light .text-slate-500 { color: #64748b !important; }
+.theme-light .text-slate-600,
+.theme-light .text-slate-700 { color: #94a3b8 !important; }
+.theme-light .bg-\[\#050a14\] { background-color: #e7f0f6 !important; }
+.theme-light .jarvis-input { background-color: rgba(255, 255, 255, 0.8); color: #0f172a; }
+
+.landing-light {
+  background: #f4f9fc !important;
+  color: #0f172a;
+}
+
+.landing-light header,
+.landing-light [class*="bg-[#0a1424]"],
+.landing-light [class*="bg-[#07101d]"] {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.landing-light [class*="bg-[#050a14]"] {
+  background-color: rgba(241, 247, 251, 0.9) !important;
+}
+
+.landing-light .text-white { color: #0f172a !important; }
+.landing-light .text-slate-100,
+.landing-light .text-slate-200,
+.landing-light .text-slate-300 { color: #334155 !important; }
+.landing-light .text-slate-400,
+.landing-light .text-slate-500 { color: #64748b !important; }
+.landing-light .text-slate-600 { color: #94a3b8 !important; }
+
+.plans-workspace { background: var(--plan-canvas); }
+.plans-workspace > div > header { background: transparent !important; border: 0; backdrop-filter: none; }
+
+/* Shared BOSS workspace treatment, including the ported tools. */
+.theme-light, .landing-light {
+  --boss-canvas: oklch(0.98 0.003 240);
+  --boss-surface: oklch(1 0 0);
+  --boss-raised: oklch(0.95 0.004 240);
+  --boss-text: oklch(0.25 0.01 240);
+  --boss-muted: oklch(0.50 0.014 240);
+  --boss-line: oklch(0.89 0.007 240);
+  --boss-control: oklch(0.94 0.028 210);
+  --boss-control-foreground: oklch(0.44 0.08 220);
+  --boss-shadow: 0 16px 48px oklch(0.25 0.01 240 / 0.06);
+}
+.boss-shell { background: var(--boss-canvas) !important; color: var(--boss-text); }
+.boss-shell .bg-grid { display: none; }
+.boss-shell .jarvis-panel { border-radius: 8px; border-color: var(--boss-line); background: var(--boss-surface); backdrop-filter: none; }
+.boss-shell .jarvis-glow { box-shadow: none; }
+.boss-shell .jarvis-input { min-width: 0; border-radius: 8px; border-color: var(--boss-line); background: var(--boss-surface); color: var(--boss-text); box-shadow: none; }
+.boss-shell .jarvis-input::placeholder { color: var(--boss-muted); }
+.boss-shell .jarvis-input:focus { border-color: var(--boss-action); outline: 1px solid var(--boss-action); }
+.boss-shell :is(.text-slate-400,.text-slate-500,.text-slate-600,.text-slate-700) { color: var(--boss-muted) !important; }
+.boss-shell :is(.text-white,.text-slate-200,.text-slate-300,.text-cyan-50) { color: var(--boss-text) !important; }
+.boss-shell :is(.text-cyan-200,.text-cyan-300,.text-cyan-400,.text-cyan-600,.text-cyan-700) { color: var(--boss-control-foreground); }
+.boss-shell [class*="border-cyan"] { border-color: var(--boss-line); }
+.boss-shell [class*="bg-[#0a1424]"], .boss-shell [class*="bg-[#050a14]"] { background: var(--boss-surface); }
+.boss-shell button[class*="bg-gradient-to-r"] { background: var(--boss-action); color: var(--boss-action-foreground) !important; box-shadow: none; border-radius: 8px; }
+.boss-shell .font-mono { font-family: var(--font-sans); }
+.boss-shell :is(.tracking-wide,.tracking-wider,.tracking-tight) { letter-spacing: 0; }
+.boss-shell button { cursor: pointer; }
+.boss-shell button:disabled { cursor: not-allowed; }
+.boss-shell .rounded-2xl { border-radius: 8px; }
+.boss-shell .core-spin, .boss-shell .core-spin-reverse, .boss-shell .core-pulse { animation: none; }
+.boss-chat-composer { background: transparent !important; border: 0; padding-bottom: 28px; }
+.boss-chat-composer > div { border: 1px solid var(--boss-line); border-radius: 12px; background: var(--boss-surface); padding: 8px; box-shadow: var(--boss-shadow); }
+.boss-chat-composer textarea { border: 0 !important; background: transparent !important; }
+.boss-chat-composer textarea:focus { outline: none !important; }
+.boss-shell .plans-workspace { background: var(--boss-canvas); }
+
+.boss-intro-shade { background: var(--boss-intro-shade); }
+.boss-landing { background: var(--boss-canvas) !important; color: var(--boss-text); }
+.boss-landing header { background: var(--boss-surface) !important; border-color: var(--boss-line); }
+.boss-landing :is(.tracking-tight,.tracking-wider,[class*="tracking-["]) { letter-spacing: 0; }
+.boss-landing [class*="blur-3xl"] { display: none; }
+.boss-landing [class*="shadow-"] { box-shadow: none; }
+.boss-landing :is(.rounded-2xl,.rounded-3xl) { border-radius: 8px; }
+.boss-landing :is(.text-white,.text-slate-100,.text-slate-200,.text-slate-300) { color: var(--boss-text) !important; }
+.boss-landing :is(.text-slate-400,.text-slate-500,.text-slate-600) { color: var(--boss-muted) !important; }
+.boss-landing [class*="border-cyan"] { border-color: var(--boss-line); }
+.boss-landing [class*="bg-[#0a1424]"], .boss-landing [class*="bg-[#07101d]"] { background: var(--boss-surface) !important; }
+.boss-landing .font-mono { font-family: var(--font-sans); }
+.boss-landing .bg-cyan-400\/10 { background: var(--boss-control); }
+.boss-landing .bg-cyan-400 { background: var(--boss-action); color: var(--boss-action-foreground); }
+.boss-landing button.bg-cyan-400 { background: var(--boss-action); color: var(--boss-action-foreground) !important; }
+.boss-landing section:not(.boss-intro) { padding-top: 64px; padding-bottom: 64px; }
+@media (min-width: 1024px) { .boss-intro > div:last-child { min-height: min(660px, 78dvh); } }
+@media (max-width: 640px) {
+  .boss-intro > div:last-child { min-height: min(620px, 80dvh); }
+  .boss-intro img { object-position: 60% center; }
+  .boss-intro-shade { background: oklch(0.1 0.003 240 / 0.7); }
+  .boss-chat-composer { padding-bottom: 16px; }
+}
+.boss-prompt [data-slot="input-group"]:not(:has(img)) .boss-voice-actions { grid-column: 3; grid-row: 1; }
+
+@utility bg-boss-gradient { background-image: var(--boss-gradient); }
+.boss-conversation { background: var(--boss-glow), var(--chat-canvas); }
+.boss-orb { width: 88px; height: 88px; margin: 0 auto 26px; border-radius: 9999px; background: radial-gradient(circle at 32% 28%, oklch(0.95 0.05 300 / 0.95), transparent 22%), radial-gradient(circle at 65% 70%, oklch(0.55 0.25 315), transparent 60%), var(--boss-gradient); box-shadow: 0 0 60px -6px oklch(0.58 0.23 293 / 0.65), inset 0 -10px 24px oklch(0.2 0.1 290 / 0.6); animation: boss-orb-float 6s ease-in-out infinite; }
+@keyframes boss-orb-float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.03); } }
+.boss-chat-greeting h1 { font-weight: 600; }
+.boss-chat-greeting p { color: var(--chat-muted); margin-top: 10px; font-size: 16px; }
+.boss-suggestions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 22px 0 8px; }
+.boss-suggestions button { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; height: auto; white-space: normal; text-align: left; padding: 16px; border-radius: 16px; border: 1px solid var(--chat-line); background: color-mix(in oklab, var(--chat-surface) 70%, transparent); color: var(--chat-text); transition: border-color .2s, transform .2s, background .2s; }
+.boss-suggestions button:hover { border-color: var(--boss-control-border); background: var(--chat-surface); transform: translateY(-2px); }
+.boss-suggestions button span.title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.boss-suggestions button span.hint { color: var(--chat-muted); font-size: 13px; font-weight: 400; }
+.boss-prompt [data-slot="input-group"] { border-radius: 24px; transition: border-color .2s, box-shadow .2s; }
+.boss-prompt [data-slot="input-group"]:focus-within { border-color: var(--boss-control-border); box-shadow: 0 0 0 4px oklch(0.58 0.23 293 / 0.12); }
+.boss-sidebar { background: var(--boss-surface); }
+@media (max-width: 640px) { .boss-suggestions { grid-template-columns: minmax(0, 1fr); } .boss-orb { width: 64px; height: 64px; } }
+
+/* Liquid Glass layer: translucent frosted surfaces with a light sheen that follows hover. */
+:root {
+  --glass-bg: oklch(0.22 0.02 285 / 0.42);
+  --glass-bg-hover: oklch(0.28 0.04 290 / 0.55);
+  --glass-border: oklch(1 0 0 / 0.12);
+  --glass-border-hover: oklch(0.75 0.15 293 / 0.55);
+  --glass-highlight: inset 0 1px 0 oklch(1 0 0 / 0.14), inset 0 -1px 0 oklch(1 0 0 / 0.04);
+  --glass-shadow: 0 10px 40px -14px oklch(0 0 0 / 0.7);
+  --glass-glow: 0 14px 44px -14px oklch(0.58 0.23 293 / 0.55);
+}
+.boss-shell { background-image: radial-gradient(900px 500px at 85% -10%, oklch(0.45 0.2 293 / 0.22), transparent 60%), radial-gradient(700px 500px at 0% 110%, oklch(0.5 0.18 255 / 0.16), transparent 60%) !important; background-color: var(--boss-canvas) !important; }
+.boss-sidebar, .boss-shell > div > header, .boss-shell .jarvis-panel, .boss-suggestions button, .boss-prompt [data-slot="input-group"], .boss-chat-composer > div, .boss-conversation .is-user .boss-message-content, .boss-landing header {
+  position: relative;
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+.boss-conversation { background: transparent; }
+.boss-shell .jarvis-panel, .boss-suggestions button { border-radius: 18px; transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s, border-color .25s, box-shadow .25s; }
+.boss-shell .jarvis-panel:hover, .boss-suggestions button:hover {
+  background: var(--glass-bg-hover) !important;
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-highlight), var(--glass-glow);
+  transform: translateY(-3px);
+}
+.boss-suggestions button::before, .boss-shell .jarvis-panel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(120deg, transparent 30%, oklch(1 0 0 / 0.12) 50%, transparent 70%);
+  background-size: 250% 100%; background-position: 120% 0; opacity: 0; transition: opacity .3s, background-position .7s;
+}
+.boss-suggestions button:hover::before, .boss-shell .jarvis-panel:hover::before { opacity: 1; background-position: -20% 0; }
+.boss-prompt [data-slot="input-group"]:focus-within, .boss-chat-composer > div:focus-within { border-color: var(--glass-border-hover); box-shadow: var(--glass-highlight), var(--glass-glow); }
+.boss-sidebar nav button, .boss-shell header button, .boss-shell [data-slot="button"] { transition: background .2s, transform .2s, box-shadow .2s; }
+.boss-sidebar nav button:hover { background: oklch(1 0 0 / 0.07) !important; box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1); transform: translateX(2px); }
+.boss-shell button[class*="bg-boss-control"], .boss-sidebar nav button[aria-current="page"] { background: oklch(0.6 0.2 293 / 0.22) !important; box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.16), 0 6px 20px -10px oklch(0.58 0.23 293 / 0.7); }
+.boss-shell [data-slot="button"]:not(:disabled):hover { transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .boss-shell *, .boss-shell *::before { transition: none !important; transform: none !important; } }

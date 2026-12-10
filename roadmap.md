@@ -1,0 +1,25 @@
+- [x] Corrigir perguntas com fotografias; confirmar respostas reais com e sem texto e o envio de voz até à resposta e leitura.
+- [ ] Verificar captação e som com microfone real: requer um dispositivo e permissão do utilizador; eventos de voz e leitura foram testados automaticamente.
+- [x] Importar a aplicação BOSS e preservar os serviços existentes.
+- [x] Acrescentar anexos de fotografias no chat e em Imagens.
+- [x] Enviar a fotografia real para edição no Puter e perguntas visuais no serviço existente.
+- [x] Adaptar o chat ao exemplo enviado: fundo escuro, pergunta central e barra com botão +.
+- [x] Verificar envio real, leitura após recarregar e mensagem de configuração em falta numa conta autenticada.
+- [x] Personalizar a saudação com o nome do utilizador e “podes perguntar no BOSS”.
+- [x] Aplicar fundo preto em todo o site e verificar todas as áreas em computador e telemóvel.
+- [x] Corrigir ações de anexo que enviam o formulário inadvertidamente.
+- [x] Criar e editar imagens no chat pelo serviço de IA da Lovable (confirmado com pedidos reais).
+- [x] Ajustar o identificador Gemini ao formato documentado do Puter e não repetir respostas sem imagem.
+- [x] Corrigir pedidos de criação de imagens no chat para usar o Puter existente, sem chamada removida.
+- [x] Ligar OpenRouter e verificar uma resposta de texto real na caixa de perguntas.
+- [x] Verificar respostas visuais com uma fotografia real, enviada com e sem pergunta escrita.
+- [x] Ligar Stripe e confirmar a leitura do plano Pro na conta do utilizador.
+- [x] Corrigir os endereços de regresso do pagamento para o BOSS atual.
+- [x] Confirmar que uma conta Starter abre o checkout real Stripe para Pro, sem efetuar uma cobrança.
+- [x] Rever todos os percursos de planos; preservar planos atribuídos quando Stripe falha e atualizar o plano partilhado após alteração administrativa confirmada.
+- [ ] Importar dados e utilizadores existentes: faltam exportações CSV/JSON.
+## Plataforma premium (fases)
+- [x] Fase 1: novo visual (carvão + gradiente violeta), barra lateral com Nova conversa e Passar a Pro, boas-vindas com esfera e sugestões.
+- [ ] Fase 2: conversas separadas na barra lateral (pesquisar, renomear, arquivar, eliminar) e resposta em streaming com botão parar.
+- [ ] Fase 3: ferramentas BOSS (Write, Code, Vision, Files, Translate, Research, Creative) e ficheiros PDF/TXT/DOCX/CSV.
+- [ ] Fase 4: página de Definições (perfil, avatar, idioma, tema, privacidade) e limites por plano.

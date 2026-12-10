@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795097687074,
+      "tag": "0000_import_boss_and_photo_attachments",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795099300910,
+      "tag": "0001_restrict_published_site_record_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796912183397,
+      "tag": "0002_image_studio",
+      "breakpoints": true
+    }
+  ]
+}
